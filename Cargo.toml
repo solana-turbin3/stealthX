@@ -1,0 +1,5 @@
+[workspace]
+members = [
+    "programs/private-mpp-program",
+]
+resolver = "2"

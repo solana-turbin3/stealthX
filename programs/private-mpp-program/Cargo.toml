@@ -1,0 +1,26 @@
+[package]
+name    = "private-mpp-program"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+pinocchio        = "0.11.1"
+pinocchio-token  = "0.6.0"
+pinocchio-system = "0.6.1"
+pinocchio-log    = "0.5.1"
+# No pinocchio-pubkey: program IDs use Address::from_str_const (§3.1 — avoids a second pinocchio in the dep-tree).
+
+[dev-dependencies]
+# Reference sources for delegation/commit discriminators & PDA seeds — golden-vector tests only (§3.1 / §13).
+# These crates depend on solana-program 3.x (not pinocchio) and must NOT be promoted to [dependencies].
+magicblock-delegation-program-api = "3.0.0"
+magicblock-magic-program-api      = "0.12.0"
+ephemeral-rollups-sdk             = "0.14.4"
+mollusk-svm                       = "0.12.0"  # pinned — matches solana-account-view 2.x used by pinocchio 0.11
+litesvm                           = "0.12.0"  # pinned — same compatibility baseline

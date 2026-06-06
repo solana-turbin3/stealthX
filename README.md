@@ -1,2 +1,2 @@
 # stealthX
-Private Mpp for Ai Agents.
+Private Mpp for Ai Agents. 
